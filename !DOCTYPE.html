@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈静芸 · 行政文员简历（A4精确边距）</title>
+    <style>
+        /* 全局重置与打印友好 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #eef2f5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0;               /* 去掉body内边距，完全由resume控制 */
+            line-height: 1.5;
+            color: #1e2b37;
+        }
+
+        /* A4尺寸，边距严格按照要求：上下1cm，左右1.27cm */
+        .resume {
+            max-width: 210mm;          /* A4宽度 */
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            padding: 1cm 1.27cm;       /* 关键修改：上下1cm，左右1.27cm */
+            transition: all 0.2s;
+            margin: 0 auto;             /* 居中 */
+        }
+
+        /* 头部区域 */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 22px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9edf2;
+        }
+
+        .name-title h1 {
+            font-size: 40px;
+            font-weight: 600;
+            color: #0e1c2b;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .name-title .sub {
+            font-size: 17px;
+            font-weight: 400;
+            color: #4f6f8f;
+            background-color: #ecf3fa;
+            padding: 5px 16px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .contact {
+            text-align: right;
+            font-size: 15px;
+            color: #2f4052;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .contact-icon {
+            font-size: 17px;
+            color: #4f6f8f;
+            width: 22px;
+            text-align: center;
+        }
+
+        /* 每个模块的间距 */
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 600;
+            color: #1f3a57;
+            letter-spacing: 0.4px;
+            border-left: 7px solid #2b4b6f;
+            padding-left: 16px;
+            margin-bottom: 16px;
+        }
+
+        /* 工作经历 & 教育 统一列表样式 */
+        .item {
+            margin-bottom: 22px;
+        }
+
+        .item-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0f2b40;
+        }
+
+        .item-date {
+            font-size: 14px;
+            color: #6f8aa3;
+            background-color: #ecf3fa;
+            padding: 4px 14px;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        .item-sub {
+            font-weight: 500;
+            color: #3e5f7a;
+            margin: 5px 0 12px 0;
+            font-size: 16px;
+        }
+
+        .desc-list {
+            list-style: none;
+            margin-top: 6px;
+        }
+
+        .desc-list li {
+            font-size: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 12px;
+            color: #2f4052;
+        }
+
+        .desc-list li::before {
+            content: "—";
+            color: #2b4b6f;
+            font-weight: 400;
+        }
+
+        /* 专业技能列表（无气泡，小标题加粗） */
+        .skill-block {
+            margin-top: 8px;
+        }
+
+        .skill-item {
+            font-size: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .skill-item strong {
+            font-weight: 600;
+            color: #1f3a57;
+            min-width: 95px;
+            font-size: 15px;
+        }
+
+        .skill-item span {
+            color: #2f4052;
+        }
+
+        /* 自我评价 */
+        .eval-section {
+            margin-top: 16px;
+        }
+
+        .eval-text {
+            font-size: 15px;
+            color: #1e2b37;
+            line-height: 1.6;
+            padding: 8px 0 4px 0;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d3dee8, transparent);
+            margin: 20px 0 16px 0;
+        }
+
+        /* 打印样式优化：确保打印时完全按照设定边距，且无额外空白 */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+            }
+            .resume {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 1cm 1.27cm;       /* 与屏幕显示一致 */
+                max-width: 100%;
+                margin: 0 auto;
+            }
+            .contact-item, .item-date {
+                background-color: #f0f0f0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* 小屏适配 */
+        @media screen and (max-width: 700px) {
+            .resume {
+                padding: 0.8cm 1cm;        /* 手机上稍微缩小，但保持比例 */
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+            .contact {
+                text-align: left;
+                width: 100%;
+            }
+            .contact-item {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <!-- 头部：姓名 + 求职意向 -->
+        <div class="header">
+            <div class="name-title">
+                <h1>陈静芸</h1>
+                <div class="sub">行政文员</div>
+            </div>
+            <div class="contact">
+                <div class="contact-item"><span class="contact-icon">📞</span>177-4666-7181</div>
+                <div class="contact-item"><span class="contact-icon">📧</span>2065663785@qq.com</div>
+                <div class="contact-item"><span class="contact-icon">📍</span>江西 · 南昌</div>
+            </div>
+        </div>
+
+        <!-- 工作经历 -->
+        <div class="section">
+            <div class="section-title">工作经历</div>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">设计助理</span>
+                    <span class="item-date">2025.02 – 至今</span>
+                </div>
+                <div class="item-sub">南昌麦芽设计公司 · 设计部</div>
+                <ul class="desc-list">
+                    <li>负责项目报价核算与统计，使用 Excel 制作报价单、成本表及进度跟踪表，保证数据准确无误。</li>
+                    <li>整理项目资料（设计方案、物料清单、供应商信息），建立电子档案与索引，便于团队快速调阅。</li>
+                    <li>承担部分行政工作：办公用品申领登记、来访客户接待、会议记录、快件收发，保障办公室日常有序。</li>
+                    <li>协助制作软装方案 PPT 及文本，负责排版、美化、打印与装订，提升方案呈现专业性。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 教育背景 -->
+        <div class="section">
+            <div class="section-title">教育背景</div>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">室内设计 · 专科</span>
+                    <span class="item-date">2021.09 – 2025.06</span>
+                </div>
+                <div class="item-sub">江西建设职业技术学院</div>
+                <ul class="desc-list">
+                    <li>连续三年获得校级一等奖学金，综合成绩专业前10%。</li>
+                    <li>担任班级学习委员，负责教学通知传达、作业收集、考勤统计及教学资料整理，培养了细致沟通与文档管理能力。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 专业技能 -->
+        <div class="section">
+            <div class="section-title">专业技能</div>
+            <div class="skill-block">
+                <div class="skill-item"><strong>办公软件</strong><span>Word高级排版 / Excel数据统计与报价表 / PPT方案制作</span></div>
+                <div class="skill-item"><strong>档案管理</strong><span>电子归档、索引建立、文件整理，熟练使用打印机/扫描仪</span></div>
+                <div class="skill-item"><strong>行政事务</strong><span>会议记录、来访接待、办公用品管理、快件收发</span></div>
+                <div class="skill-item"><strong>设计辅助</strong><span>Photoshop基础 / AutoCAD辅助视图</span></div>
+                <div class="skill-item"><strong>其他能力</strong><span>沟通协调、多线程处理、快速学习</span></div>
+            </div>
+        </div>
+
+        <!-- 自我评价 -->
+        <div class="section eval-section">
+            <div class="section-title">自我评价</div>
+            <div class="eval-text">
+                工作认真负责，细心有条理，具备良好的沟通能力和团队协作精神。能够高效完成文档处理、数据统计、日常行政等多线程事务，适应力强，乐于学习。
+            </div>
+        </div>
+    </div>
+</body>
+</html>
